@@ -29,8 +29,7 @@ vertexDataStruct*	VertexDataArray = NULL;
 //  spherical polygons as sets of triangles.
 nodePtr			PolygonTriangles = NULL;
 
-// Variable to keep the vertices of the
-//  Convex Hull of the dataset.
+// Variable to keep the vertices of the Convex Hull of the dataset.
 vertexPtr		C_H_NormalArray = NULL;
 nodePtr			ConvexHull = NULL;
 
