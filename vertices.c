@@ -30,6 +30,17 @@ vertexPtr createVertex (int id, double newX, double newY, double newZ)
 	return (newVertex);
 }
 
+// Print the data for a single vertex
+void printVertex(vertexStruct vertex)
+{
+    printf ("Vertex %d:\t%.2f\t%.2f\t%.2f\t%d\n",
+      vertex.vertexId,
+      vertex.x,
+      vertex.y,
+      vertex.z,
+      vertex.extra);
+}
+
 
 // Print the contents of a list of vertices.
 void printVertexList (vertexPtr vertexArray, nodePtr list)
@@ -44,7 +55,7 @@ void printVertexList (vertexPtr vertexArray, nodePtr list)
 	{
 		index = (int*) pointer->data;
 		vertex = vertexArray[*index];
-		printf ("Vertex %d:\t%.2f\t%.2f\t%.2f\t%d\n", vertex.vertexId, vertex.x, vertex.y, vertex.z, vertex.extra);
+        printVertex(vertex);
 		pointer = pointer->next;
 	}
 }
@@ -53,10 +64,8 @@ void printVertexList (vertexPtr vertexArray, nodePtr list)
 // Print the contents of an array of vertices.
 void printVertexArray (vertexPtr vertexArray, int length)
 {
-	int		i;
-
-	for (i=0; i<length; i++)
-		printf ("Vertex %d:\t%.2f\t%.2f\t%.2f\t%d\n", vertexArray[i].vertexId, vertexArray[i].x, vertexArray[i].y, vertexArray[i].z, vertexArray[i].extra);
+	for (int i=0; i<length; i++)
+        printVertex(vertexArray[1]);
 }
 
 
@@ -68,7 +77,7 @@ nodePtr vertexArrayToList (vertexPtr array, int length)
 	int*		index = NULL;
 	int			i;
 
-	// Start from index 1, to skip over the 
+	// Start from index 1, to skip over the
 	//  blank vertex in element 0 of the array.
 	for (i=1; i<=length; i++)
 	{

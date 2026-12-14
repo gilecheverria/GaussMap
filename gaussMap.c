@@ -25,11 +25,11 @@ double			MAX_TAC = 0.0;
 vertexDataStruct*	VertexDataArray = NULL;
 
 
-// Variable to be used for the display of the 
+// Variable to be used for the display of the
 //  spherical polygons as sets of triangles.
 nodePtr			PolygonTriangles = NULL;
 
-// Variable to keep the vertices of the 
+// Variable to keep the vertices of the
 //  Convex Hull of the dataset.
 vertexPtr		C_H_NormalArray = NULL;
 nodePtr			ConvexHull = NULL;
@@ -472,11 +472,11 @@ printVectorList (normalList);
 
 /*
 /////////////////////////////////////////////////
-// 
+//
 // NEW TEST FUNCTION TO SPLIT MIXED VERTICES
 	if (current_vertex_data.type == MIXED)
 		split_mixed_vertex (vertex_index, coneVertexArray, coneVertexArrayLength);
-// 
+//
 /////////////////////////////////////////////////
 */
 
@@ -501,7 +501,7 @@ void classify_vertex (vertexDataStruct* current_vertex_data, int numPolygons, in
 		current_vertex_data->type = MIXED;
 
 #if (DEBUG >= 2)
-	printf ("\tPOLYS:\tPOSITIVE=%d\tNEGATIVE=%d\tFLAT=%d\n", positive_polys, negative_polys, flat_polys); 
+	printf ("\tPOLYS:\tPOSITIVE=%d\tNEGATIVE=%d\tFLAT=%d\n", positive_polys, negative_polys, flat_polys);
 	printf ("\tTYPE OF VERTEX: %d\n", current_vertex_data->type);
 	printf ("  ->VERTEX CLASSIFICATION - DONE!\n");
 #endif
@@ -605,7 +605,7 @@ printf ("******* At new vertex: %lf, %lf, %lf\n", projected_vertex.x, projected_
 }
 
 
-// Run through the list of faces and ensure that they are 
+// Run through the list of faces and ensure that they are
 //  in CCW order.
 // Returns the same list, with the elements ordered.
 nodePtr order_faces_around_vertex (nodePtr tempList, facePtr faceArray, int vertex_index)
@@ -735,7 +735,7 @@ double getAngleAroundVertex (nodePtr faceIndexList, facePtr faceArray, vertexPtr
 //  in a list of faces.
 // Returns an array, with the vertices corresponding
 //  to a cone.
-// Also creates an array with only the indices of 
+// Also creates an array with only the indices of
 //  the neighbours, and inserts it into the
 //  VertexDataArray.
 vertexPtr getConeVertices (nodePtr faceList, facePtr faceArray, vertexPtr vertexArray, vertexDataPtr current_vertex_data)
@@ -762,7 +762,7 @@ vertexPtr getConeVertices (nodePtr faceList, facePtr faceArray, vertexPtr vertex
 	// The array of neighbours also has an empty
 	//  vertex, and the current vertex.
 	// This is only an array of integers, with
-	//  the indices to the vertices in the 
+	//  the indices to the vertices in the
 	//  array.
 	neighbourIndexArray = (int*) xmalloc (sizeof (int) * (num_neighbours + 2));
 
@@ -861,7 +861,7 @@ vectorStruct getArtificialNormal (nodePtr face_list, facePtr face_array, vertexP
 	{
 		face_index = (int*) getNodeData (face_list, i);
 		face = face_array[*face_index];
-					   
+
 		triangle_area = area3D_face (face, vertex_array);
 
 		sum_vector.i += face.faceNormal->i * triangle_area;
@@ -1087,7 +1087,7 @@ void herisson_swap (objectStruct ObjectData)
 			for (j=0; j<inversions_count; j++)
 			{
 				index = (int*) getNodeData (invertedFaces, j);
-				
+
 				if ( *index == edge->face1 )
 					repeated_face_1 = TRUE;
 				if ( *index == edge->face2 )
